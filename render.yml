@@ -21,9 +21,9 @@ services:
       - key: MAX_RETRIES
         value: "3"
       - key: PRIMARY_MODEL
-        value: gpt-4o-mini
+        value: gpt-6-luna
       - key: FALLBACK_MODEL
-        value: gpt-4o-mini
+        value: gpt-6-sol
       - key: OPENAI_API_KEY
         sync: false  # Must be set manually — NEVER commit secrets
       - key: LANGCHAIN_API_KEY

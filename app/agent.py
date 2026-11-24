@@ -41,6 +41,8 @@ class ProductionAgent:
 
         self.primary_llm = ChatOpenAI(
             model=settings.primary_model,
+            # NOTE (2026-11): gpt-6-luna / gpt-6-sol need this to accept temperature (and tools).
+            reasoning_effort="none",
             temperature=0,
             timeout=30,
             max_retries=0,  # We handle retries ourselves
@@ -48,6 +50,7 @@ class ProductionAgent:
         )
         self.fallback_llm = ChatOpenAI(
             model=settings.fallback_model,
+            reasoning_effort="none",
             temperature=0,
             timeout=30,
             max_retries=0,

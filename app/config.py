@@ -14,8 +14,10 @@ class Settings(BaseSettings):
     
     # LLM Configuration
     openai_api_key: str
-    primary_model: str = "gpt-4o-mini"
-    fallback_model: str = "gpt-4o-mini"
+    # NOTE (2026-11): gpt-4o-mini shuts down 2027-01-14 -> gpt-6-luna.
+    # The fallback is now a different model (gpt-6-sol), so a model-side failure really switches models.
+    primary_model: str = "gpt-6-luna"
+    fallback_model: str = "gpt-6-sol"
     
     # LangSmith
     langchain_tracing_v2: bool = True

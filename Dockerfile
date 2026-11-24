@@ -24,9 +24,9 @@ COPY --chown=appuser:appuser app/ app/
 # Expose port
 EXPOSE 8000
 
-# Health check
+# Health check (python:3.12-slim has no curl, so use Python's urllib)
 HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
-    CMD curl -f http://localhost:8000/health || exit 1
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)" || exit 1
 
 # Run uvicorn directly from venv (avoids uv re-syncing at runtime)
 CMD [".venv/bin/uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
