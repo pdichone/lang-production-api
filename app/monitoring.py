@@ -25,8 +25,7 @@ class JSONFormatter(logging.Formatter):
             "function": record.funcName,
         }
         # Merge any extra data attached to the record
-        if hasattr(record, "extra_data"):
-            log_obj.update(record.extra_data)
+        log_obj.update(getattr(record, "extra_data", {}))
         return json.dumps(log_obj)
     
 def get_logger(name: str = "production-api") -> logging.Logger:

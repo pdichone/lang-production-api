@@ -8,6 +8,7 @@ from typing_extensions import TypedDict, Annotated
 from langgraph.graph import StateGraph, START, END
 from langgraph.graph.message import add_messages
 from langchain_openai import ChatOpenAI
+from pydantic import SecretStr
 from langchain_core.messages import HumanMessage, AIMessage, BaseMessage
 from langsmith import traceable
 
@@ -46,7 +47,7 @@ class ProductionAgent:
             temperature=0,
             timeout=30,
             max_retries=0,  # We handle retries ourselves
-            api_key=settings.openai_api_key,
+            api_key=SecretStr(settings.openai_api_key),
         )
         self.fallback_llm = ChatOpenAI(
             model=settings.fallback_model,
@@ -54,7 +55,7 @@ class ProductionAgent:
             temperature=0,
             timeout=30,
             max_retries=0,
-            api_key=settings.openai_api_key,
+            api_key=SecretStr(settings.openai_api_key),
         )
         self.max_retries = settings.max_retries
         self.graph = self._build_graph()

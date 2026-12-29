@@ -38,10 +38,10 @@ load_dotenv()
 
 
 # === Global instances (initialized in lifespan) ===
-security: SecurityPipeline = None
-cache: ResponseCache = None
-metrics: MetricsCollector = None
-agent: ProductionAgent = None
+security: SecurityPipeline
+cache: ResponseCache
+metrics: MetricsCollector
+agent: ProductionAgent
 logger = get_logger()
 
 
@@ -224,9 +224,9 @@ async def health():
     settings = get_settings()
 
     checks = {
-        "agent": agent is not None,
-        "security": security is not None,
-        "cache": cache is not None,
+        "agent": "agent" in globals(),
+        "security": "security" in globals(),
+        "cache": "cache" in globals(),
     }
 
     all_healthy = all(checks.values())
