@@ -42,4 +42,4 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     """Cached settings instance - loaded once, reused everywhere."""
-    return Settings()
+    return Settings()  # pyright: ignore[reportCallIssue]  (fields come from env)

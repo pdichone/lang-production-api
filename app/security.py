@@ -156,7 +156,7 @@ class SecurityPipeline:
         # Step 1: Check for injection
         is_safe, reason = self.sanitizer.check(text)
         if not is_safe:
-            return False, "", [reason]
+            return False, "", [reason or "Input blocked"]
 
         # Step 2: Clean input
         cleaned = self.sanitizer.clean(text)
